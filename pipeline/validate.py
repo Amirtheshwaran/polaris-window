@@ -6,7 +6,9 @@ import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import spiceypy as sp
 
-RAW = sys.argv[1] if len(sys.argv) > 1 else "/home/user/data/raw"
+if len(sys.argv) < 2 and not os.environ.get("POLARIS_RAW_DIR"):
+    sys.exit("Usage: python pipeline/validate.py <raw_dir>  (or set POLARIS_RAW_DIR)")
+RAW = sys.argv[1] if len(sys.argv) > 1 else os.environ["POLARIS_RAW_DIR"]
 OUT = os.path.join(os.path.dirname(__file__), "..", "web", "data")
 meta = json.load(open(f"{OUT}/meta.json"))
 plt.rcParams.update({"figure.facecolor": "#0b1220", "axes.facecolor": "#0b1220", "text.color": "#e5e7eb",

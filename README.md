@@ -6,7 +6,7 @@
 
 **Explore lunar south pole illumination, Earth visibility, and candidate landing windows.**
 
-NASA Space Apps Challenge 2026 (*Lunar Landing Site Navigator*). Named a **Global Nominee** after placing second at the Mountain View local event (independent community hackathon project; not endorsed by NASA, and not a Global Winner).
+NASA Space Apps Challenge 2026 Global Nominee. Placed second in local nominations at Mountain View, California.
 
 **Live app: [amirtheshwaran.github.io/polaris-window](https://amirtheshwaran.github.io/polaris-window/)** · [Classroom missions](https://amirtheshwaran.github.io/polaris-window/learn.html) · [30-second demo mode](https://amirtheshwaran.github.io/polaris-window/#demo=1)
 

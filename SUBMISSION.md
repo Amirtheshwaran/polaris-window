@@ -37,7 +37,7 @@ https://amirtheshwaran.github.io/polaris-window/  (source code: https://github.c
 1. A Python pipeline reads the LOLA LDEM_80S_80M DEM (80 m/pixel) and ray-marches every terrain point's horizon in 120 to 720 directions out to 220 km, including lunar curvature (131,000 grid points plus 8 named sites). It's accelerated with Numba.
 2. SpiceyPy with NAIF kernels (DE440, high-accuracy lunar orientation, MOON_ME frame) produces hourly Sun and Earth vectors in the same body-fixed frame as LOLA.
 3. Everything is precomputed into static binary files (about a 10 MB download, with horizon grids delta-encoded and compressed). The browser does the rest: local azimuth and elevation, horizon comparison, statistics, window search and heatmaps. There's no server, so nothing can go down.
-4. **Validation:** we recomputed NASA PGDA's published average-illumination map (Mazarico et al. 2011) for the same 2009–2013 period. Our sunlight map correlates at r = 0.990 (mean absolute error 1.5 percentage points, 98.9% of cells within 10 points). Our Earth-visibility map, which covers direct-to-Earth comms, correlates with NASA's Earth-visibility map at r = 0.992 (mean error 1.8 points). Our Sun and Earth elevations match JPL Horizons to within 0.001°. Both comparisons are shown in the app.
+4. **Validation:** we recomputed NASA PGDA's published average-illumination map (Mazarico et al. 2011) for the same 2009–2013 period. On the central 80 × 80 km core grid (312.5 m cells), sunlight correlates at r = 0.990 (MAE 1.5 percentage points, 98.9% within 10 points) and Earth visibility (any-part-of-disc criterion) correlates with `AVGVISIB_75S_120M_201608_EARTH` at r = 0.992 (MAE 1.8 points, 97.3% within 10 points). On the wider 384 × 384 km regional grid (1.5 km cells), sunlight correlates at r = 0.971 (MAE 2.1 pts) and Earth visibility at r = 0.985 (MAE 2.9 pts). The live browser app uses Earth's center (plus an optional 1–5° mask) for comms checks. Sun and Earth elevations checked against JPL Horizons at Connecting Ridge (5 epochs, 2027–2028) match within 0.0007° (Earth 0.0000°, Sun +0.0007°). Both comparisons are shown in the app.
 
 **Benefits:** it turns hours of work across Horizons, Quickmap and spreadsheets into seconds. Checking whether the Sun or Earth is above the real terrain, which normally means combining ephemeris queries with a terrain horizon you build yourself, becomes one click. Ranking every landing date for a mission, which would normally need thousands of queries, takes about a second. A landing-date decision becomes a ranked list. Educators and the public get an intuitive, accurate picture of why the south pole is so hard, and so valuable.
 
@@ -50,8 +50,9 @@ https://amirtheshwaran.github.io/polaris-window/  (source code: https://github.c
 
 ## NASA Data
 - **LRO LOLA gridded polar DEM, LDEM_80S_80M** (PDS Geosciences Node): the terrain for the 3D view and all horizon calculations.
-- **NASA/JPL NAIF SPICE kernels** (DE440s planetary ephemeris, MOON_PA_DE440 lunar orientation, MOON_ME frame kernel, leap seconds): Sun and Earth positions.
-- **NASA GSFC PGDA Lunar Polar Illumination, AVGVISIB_75S_120M_201608** (Mazarico et al. 2011): validation of our illumination model.
+- **NASA SVS CGI Moon Kit / LROC WAC global lunar mosaic** (`web/data/moon_globe.jpg`, 2048 × 1024): outer globe texture.
+- **NASA/JPL NAIF SPICE kernels** (`de440s.bsp`, `moon_pa_de440_200625.bpc`, `moon_de440_250416.tf`, `pck00011.tpc`, `naif0012.tls`): Sun and Earth positions in `MOON_ME`.
+- **NASA GSFC PGDA Lunar Polar Illumination & Earth visibility**, `AVGVISIB_75S_120M_201608` and `AVGVISIB_75S_120M_201608_EARTH` (Mazarico et al. 2011): validation of illumination and Earth-visibility models.
 - **JPL Horizons System** (API): independent validation of Sun and Earth elevation at a south-pole site.
 - **Quickmap / Moon Trek:** used to explore and cross-check site locations.
 

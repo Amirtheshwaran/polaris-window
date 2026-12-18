@@ -1,7 +1,7 @@
 // node orb.js <name> <frames> <test?> ; camera path in spherical coords around origin (pole)
-const { chromium } = require('playwright'); const fs = require('fs');
+const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
 const [,, name, nf, test] = process.argv; const N = +nf;
-const OUT = `/home/user/pw-repo/demo-video/captures/${name}`; fs.mkdirSync(OUT, { recursive: true });
+const OUT = path.join(__dirname, 'captures', name); fs.mkdirSync(OUT, { recursive: true });
 const PATHS = { // [dist0,dist1, polar0,polar1 (deg from +Y), az0,az1]
   approach: [3800, 650, 88, 50, 10, 10, 470, 0],
   limb: [3600, 3300, 84, 80, 120, 150],

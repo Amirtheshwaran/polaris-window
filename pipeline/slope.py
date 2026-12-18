@@ -6,7 +6,9 @@ import json, os, sys
 import numpy as np
 from scipy.ndimage import uniform_filter
 
-RAW = sys.argv[1] if len(sys.argv) > 1 else "/home/user/data/raw"
+if len(sys.argv) < 2 and not os.environ.get("POLARIS_RAW_DIR"):
+    sys.exit("Usage: python pipeline/slope.py <raw_dir>  (or set POLARIS_RAW_DIR)")
+RAW = sys.argv[1] if len(sys.argv) > 1 else os.environ["POLARIS_RAW_DIR"]
 OUT = os.path.join(os.path.dirname(__file__), "..", "web", "data")
 dem = (np.fromfile(f"{RAW}/ldem_80s_80m.img", "<i2").reshape(7600, 7600) * 0.5).astype(np.float32)
 gy, gx = np.gradient(dem, 80.0)
